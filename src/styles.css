@@ -62,48 +62,56 @@
 }
 
 :root {
-  --radius: 0.25rem;
-  --background: oklch(0.16 0.008 60);
-  --foreground: oklch(0.97 0.005 80);
-  --card: oklch(0.21 0.009 60);
-  --card-foreground: oklch(0.97 0.005 80);
-  --popover: oklch(0.21 0.009 60);
-  --popover-foreground: oklch(0.97 0.005 80);
-  --primary: oklch(0.64 0.23 32);
-  --primary-foreground: oklch(0.99 0.005 80);
-  --secondary: oklch(0.26 0.01 60);
-  --secondary-foreground: oklch(0.97 0.005 80);
-  --muted: oklch(0.24 0.008 60);
-  --muted-foreground: oklch(0.72 0.012 70);
-  --accent: oklch(0.76 0.18 62);
-  --accent-foreground: oklch(0.16 0.008 60);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.3 0.01 60);
-  --input: oklch(0.3 0.01 60);
-  --ring: oklch(0.64 0.23 32);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.21 0.009 60);
-  --sidebar-foreground: oklch(0.97 0.005 80);
-  --sidebar-primary: oklch(0.64 0.23 32);
-  --sidebar-primary-foreground: oklch(0.99 0.005 80);
-  --sidebar-accent: oklch(0.26 0.01 60);
-  --sidebar-accent-foreground: oklch(0.97 0.005 80);
-  --sidebar-border: oklch(0.3 0.01 60);
-  --sidebar-ring: oklch(0.64 0.23 32);
+  --radius: 0.125rem;
+  --background: oklch(0.13 0 0);
+  --foreground: oklch(0.97 0 0);
+  --card: oklch(0.17 0 0);
+  --card-foreground: oklch(0.97 0 0);
+  --popover: oklch(0.17 0 0);
+  --popover-foreground: oklch(0.97 0 0);
+  --primary: oklch(0.56 0.23 27);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.22 0 0);
+  --secondary-foreground: oklch(0.97 0 0);
+  --muted: oklch(0.22 0 0);
+  --muted-foreground: oklch(0.72 0 0);
+  --accent: oklch(0.56 0.23 27);
+  --accent-foreground: oklch(0.99 0 0);
+  --destructive: oklch(0.56 0.23 27);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.27 0 0);
+  --input: oklch(0.27 0 0);
+  --ring: oklch(0.56 0.23 27);
+  --chart-1: oklch(0.56 0.23 27);
+  --chart-2: oklch(0.72 0 0);
+  --chart-3: oklch(0.45 0 0);
+  --chart-4: oklch(0.9 0 0);
+  --chart-5: oklch(0.3 0 0);
+  --sidebar: oklch(0.17 0 0);
+  --sidebar-foreground: oklch(0.97 0 0);
+  --sidebar-primary: oklch(0.56 0.23 27);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.22 0 0);
+  --sidebar-accent-foreground: oklch(0.97 0 0);
+  --sidebar-border: oklch(0.27 0 0);
+  --sidebar-ring: oklch(0.56 0.23 27);
+
+  /* Light grey secondary surface */
+  --surface: oklch(0.93 0 0);
+  --surface-foreground: oklch(0.16 0 0);
+  --surface-muted: oklch(0.45 0 0);
+  --surface-border: oklch(0.84 0 0);
 
   --font-display: "Anton", "Arial Narrow", sans-serif;
   --font-body: "Barlow", system-ui, sans-serif;
-  --gradient-ember: linear-gradient(
-    100deg,
-    oklch(0.64 0.23 32),
-    oklch(0.76 0.18 62)
-  );
-  --shadow-ember: 0 18px 50px -18px oklch(0.64 0.23 32 / 0.65);
+  --shadow-red: 0 18px 50px -18px oklch(0.56 0.23 27 / 0.6);
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-foreground: var(--surface-foreground);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-border: var(--surface-border);
 }
 
 @layer base {
@@ -123,20 +131,18 @@
     font-family: var(--font-display);
     text-transform: uppercase;
     letter-spacing: 0.01em;
-    line-height: 0.95;
+    line-height: 0.92;
   }
 }
 
-@utility text-gradient-ember {
-  background-image: var(--gradient-ember);
-  background-clip: text;
-  color: transparent;
+@utility text-red {
+  color: var(--primary);
 }
 
-@utility btn-ember {
-  background-image: var(--gradient-ember);
+@utility btn-red {
+  background-color: var(--primary);
   color: var(--primary-foreground);
-  box-shadow: var(--shadow-ember);
+  box-shadow: var(--shadow-red);
   font-family: var(--font-display);
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -146,18 +152,27 @@
 
   &:hover {
     transform: translateY(-2px);
-    filter: brightness(1.08);
+    filter: brightness(1.1);
   }
 }
 
-@utility rule-ember {
+@utility rule-red {
   &::before {
     content: "";
     display: block;
     width: 3.5rem;
     height: 3px;
-    background-image: var(--gradient-ember);
+    background-color: var(--primary);
     margin-bottom: 1.25rem;
   }
 }
+
+@utility section-label {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.35em;
+  font-size: 0.7rem;
+  color: var(--primary);
+}
+
 

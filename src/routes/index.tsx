@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 import {
   Dumbbell,
-  Timer,
-  HeartPulse,
   Users,
+  UserRound,
   Star,
   MapPin,
   Phone,
@@ -11,6 +11,7 @@ import {
   Instagram,
   Facebook,
   ArrowRight,
+  MessageCircle,
 } from "lucide-react";
 
 import heroImage from "@/assets/hero-training.jpg";
@@ -20,7 +21,9 @@ import galleryGroup from "@/assets/gallery-group.jpg";
 
 const TITLE = "The FitLink Health & Fitness Centre | Gym in Ndola, Zambia";
 const DESCRIPTION =
-  "Train at The FitLink Health & Fitness Centre on Broadway, Ndola. Strength, cardio and group sessions led by friendly, motivating trainers in an open-air setting.";
+  "Train at The FitLink Health & Fitness Centre on Broadway, Ndola. Strength training, group fitness classes and personal training led by serious, motivating coaches.";
+
+const WHATSAPP_NUMBER = "260977825601";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -40,264 +43,464 @@ const programs = [
   {
     icon: Dumbbell,
     title: "Strength Training",
-    body: "Free weights, barbell work and guided progression to build real, lasting strength.",
-  },
-  {
-    icon: Timer,
-    title: "Cardio & HIIT",
-    body: "Timed circuits and interval work that push your conditioning session after session.",
-  },
-  {
-    icon: HeartPulse,
-    title: "General Fitness",
-    body: "Balanced routines for everyday health, mobility and steady, sustainable progress.",
+    body: "A properly equipped floor and coaching that teaches you to lift well — then load it, session after session.",
   },
   {
     icon: Users,
-    title: "Group Sessions",
-    body: "Train alongside others with a coach setting the pace and keeping the energy high.",
+    title: "Group Fitness Classes",
+    body: "Coached sessions with a set pace and shared energy. You show up, the room carries you the rest of the way.",
   },
-];
-
-const gallery = [
-  { src: galleryWeights, alt: "Weights and benches under the open-air training canopy at FitLink" },
-  { src: galleryTrainer, alt: "A FitLink trainer coaching a member through a kettlebell squat" },
-  { src: galleryGroup, alt: "A group session training together outdoors at FitLink" },
+  {
+    icon: UserRound,
+    title: "Personal Training",
+    body: "One coach, your goals, a plan that adjusts as you get stronger. Attention on your form from first rep to last.",
+  },
 ];
 
 function Index() {
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <FloatingWhatsApp />
       <main>
-        {/* Hero */}
-        <section className="relative isolate flex min-h-[92vh] items-end overflow-hidden">
-          <img
-            src={heroImage}
-            alt="Athlete lifting a barbell at an open-air gym at sunset"
-            width={1920}
-            height={1088}
-            className="absolute inset-0 -z-10 h-full w-full object-cover object-center"
-          />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-background via-background/80 to-background/30" />
-          <div className="mx-auto w-full max-w-6xl px-6 pb-20 pt-32 sm:pb-28">
-            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.35em] text-accent">
-              Ndola · Zambia
+        <Hero />
+        <About />
+        <Programs />
+        <Gallery />
+        <WhyUs />
+        <Visit />
+        <Contact />
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+function FloatingWhatsApp() {
+  return (
+    <a
+      href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi FitLink, I'd like to know more about training with you.")}`}
+      target="_blank"
+      rel="noreferrer"
+      className="btn-red fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 rounded-full px-5 py-4 text-sm sm:bottom-8 sm:right-8"
+      aria-label="Chat with FitLink on WhatsApp"
+    >
+      <MessageCircle className="h-5 w-5 shrink-0" strokeWidth={2} />
+      <span className="hidden sm:inline">WhatsApp Us</span>
+    </a>
+  );
+}
+
+/* ---------------- Hero: full-bleed, bottom-left anchored ---------------- */
+function Hero() {
+  return (
+    <section className="relative isolate flex min-h-[96vh] items-end overflow-hidden">
+      <img
+        src={heroImage}
+        alt="Athlete lifting a barbell at an open-air gym at sunset"
+        width={1920}
+        height={1088}
+        className="absolute inset-0 -z-10 h-full w-full object-cover object-center"
+      />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-tr from-background via-background/85 to-background/20" />
+      <div className="mx-auto grid w-full max-w-[92rem] grid-cols-1 gap-10 px-6 pb-24 pt-36 lg:grid-cols-12 lg:items-end">
+        <div className="lg:col-span-8">
+          <p className="section-label mb-6">Ndola · Zambia</p>
+          <h1 className="text-[clamp(3rem,11vw,9rem)]">
+            Train
+            <br />
+            <span className="text-red">Like It Counts</span>
+          </h1>
+        </div>
+        <div className="lg:col-span-4 lg:pb-4">
+          <p className="max-w-md border-l-2 border-primary pl-5 text-lg leading-relaxed text-muted-foreground sm:text-xl">
+            The FitLink Health &amp; Fitness Centre. Show up. Push harder. Leave stronger than you
+            walked in.
+          </p>
+          <a
+            href="#contact"
+            className="btn-red mt-8 inline-flex items-center gap-3 px-8 py-4 text-base"
+          >
+            Start Training
+            <ArrowRight className="h-5 w-5" strokeWidth={2} />
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* -------- About: light grey slab, offset image bleeding upward -------- */
+function About() {
+  return (
+    <section className="relative bg-surface text-surface-foreground">
+      <div className="mx-auto max-w-[92rem] px-6 pb-24 pt-20 sm:pb-32 sm:pt-28">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-7 lg:col-start-1">
+            <p className="section-label">The Gym</p>
+            <h2 className="mt-5 max-w-2xl text-[clamp(2.25rem,6vw,4.5rem)]">
+              A local gym that takes you seriously
+            </h2>
+          </div>
+          <div className="lg:col-span-4 lg:col-start-9 lg:pt-6">
+            <p className="text-lg leading-relaxed text-surface-muted">
+              FitLink is a trusted training destination on Broadway in Ndola. The floor is built
+              around coaching, not machines you never learn to use — our trainers know members by
+              name and keep the standard high.
             </p>
-            <h1 className="max-w-4xl text-[clamp(2.75rem,9vw,7rem)]">
-              The FitLink
-              <br />
-              <span className="text-gradient-ember">Health &amp; Fitness Centre</span>
-            </h1>
-            <p className="mt-6 max-w-xl text-lg text-muted-foreground sm:text-xl">
-              Show up. Push harder. Leave stronger than you walked in.
+            <p className="mt-4 text-lg leading-relaxed text-surface-muted">
+              Much of the training happens in fresh, open air, which makes the space feel less like
+              a crowded box and more like somewhere you want to spend an hour.
             </p>
-            <a
-              href="#visit"
-              className="btn-ember mt-10 inline-flex items-center gap-3 rounded-sm px-8 py-4 text-base"
+          </div>
+        </div>
+
+        {/* rating block, offset right, overlapping into next section */}
+        <div className="relative mt-16 grid gap-8 lg:mt-24 lg:grid-cols-12 lg:items-end">
+          <figure className="overflow-hidden lg:col-span-7 lg:-mb-32 lg:translate-y-16">
+            <img
+              src={galleryTrainer}
+              alt="A FitLink trainer coaching a member through a kettlebell squat"
+              width={1200}
+              height={900}
+              loading="lazy"
+              className="h-full w-full object-cover"
+            />
+          </figure>
+          <div className="bg-background p-10 text-foreground lg:col-span-4 lg:col-start-9">
+            <div className="flex items-center gap-1 text-primary" aria-hidden="true">
+              {[0, 1, 2, 3].map((i) => (
+                <Star key={i} className="h-6 w-6 fill-current" strokeWidth={1.5} />
+              ))}
+              <Star className="h-6 w-6" strokeWidth={1.5} />
+            </div>
+            <p className="mt-6 font-[family-name:var(--font-display)] text-7xl leading-none">3.9</p>
+            <p className="mt-3 text-sm uppercase tracking-[0.2em] text-muted-foreground">
+              Rated by 25 members
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------ Programs: dark, wide, asymmetric numbered rows ------------ */
+function Programs() {
+  return (
+    <section className="border-t border-border bg-background pb-28 pt-32 lg:pt-48">
+      <div className="mx-auto max-w-[92rem] px-6">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-6">
+            <p className="section-label">What We Offer</p>
+            <h2 className="mt-5 text-[clamp(2.25rem,6vw,4.5rem)]">Training that means it</h2>
+          </div>
+          <p className="max-w-md text-lg text-muted-foreground lg:col-span-4 lg:col-start-9">
+            Three serious ways to train — all coached, all scaled to exactly where you are right
+            now.
+          </p>
+        </div>
+
+        <div className="mt-16 border-t border-border">
+          {programs.map(({ icon: Icon, title, body }, i) => (
+            <div
+              key={title}
+              className="group grid gap-6 border-b border-border py-10 md:grid-cols-12 md:items-center md:gap-10 md:py-14"
             >
-              Start Training Today
-              <ArrowRight className="h-5 w-5" strokeWidth={2} />
-            </a>
-          </div>
-        </section>
-
-        {/* About */}
-        <section className="border-t border-border bg-background py-24">
-          <div className="mx-auto grid max-w-6xl gap-14 px-6 lg:grid-cols-[1.4fr_1fr] lg:items-center">
-            <div className="rule-ember">
-              <h2 className="text-[clamp(2rem,5vw,3.5rem)]">A local gym that takes you seriously</h2>
-              <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-                FitLink is a trusted training destination on Broadway in Ndola. The floor is built
-                around coaching, not machines you never learn to use — our trainers know members by
-                name and keep the standard high, session after session.
-              </p>
-              <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-                Much of the training happens in fresh, open air, which makes the space feel less
-                like a crowded box and more like somewhere you actually want to spend an hour.
-              </p>
-            </div>
-            <div className="border border-border bg-card p-10">
-              <div className="flex items-center gap-1 text-accent" aria-hidden="true">
-                {[0, 1, 2, 3].map((i) => (
-                  <Star key={i} className="h-6 w-6 fill-current" strokeWidth={1.5} />
-                ))}
-                <Star className="h-6 w-6" strokeWidth={1.5} />
+              <div className="flex items-center gap-5 md:col-span-5">
+                <span className="font-[family-name:var(--font-display)] text-3xl text-primary">
+                  0{i + 1}
+                </span>
+                <h3 className="text-[clamp(1.75rem,4vw,2.75rem)]">{title}</h3>
               </div>
-              <p className="mt-6 font-[family-name:var(--font-display)] text-6xl leading-none">
-                3.9
+              <p className="text-base leading-relaxed text-muted-foreground md:col-span-5 md:col-start-7">
+                {body}
               </p>
-              <p className="mt-3 text-sm uppercase tracking-[0.2em] text-muted-foreground">
-                Rated by 25 members
-              </p>
+              <div className="md:col-span-1 md:col-start-12 md:justify-self-end">
+                <Icon
+                  className="h-10 w-10 text-muted-foreground transition-colors group-hover:text-primary"
+                  strokeWidth={1.25}
+                />
+              </div>
             </div>
-          </div>
-        </section>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
-        {/* Programs */}
-        <section className="border-t border-border bg-card/40 py-24">
-          <div className="mx-auto max-w-6xl px-6">
-            <div className="rule-ember max-w-2xl">
-              <h2 className="text-[clamp(2rem,5vw,3.5rem)]">Training focus</h2>
-              <p className="mt-5 text-lg text-muted-foreground">
-                Four ways to train, all coached, all scaled to where you are right now.
-              </p>
-            </div>
-            <div className="mt-14 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
-              {programs.map(({ icon: Icon, title, body }) => (
-                <div key={title} className="bg-background p-8">
-                  <Icon className="h-9 w-9 text-primary" strokeWidth={1.5} />
-                  <h3 className="mt-6 text-2xl">{title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{body}</p>
+/* --------- Gallery: uneven grid, one tall image breaking the row --------- */
+function Gallery() {
+  return (
+    <section className="bg-background pb-32">
+      <div className="mx-auto max-w-[92rem] px-6">
+        <div className="max-w-xl">
+          <p className="section-label">Inside FitLink</p>
+          <h2 className="mt-5 text-[clamp(2rem,5vw,3.75rem)]">The floor, the work</h2>
+        </div>
+        <div className="mt-12 grid gap-4 sm:grid-cols-12">
+          <figure className="overflow-hidden sm:col-span-7">
+            <img
+              src={galleryWeights}
+              alt="Weights and benches under the open-air training canopy at FitLink"
+              width={1200}
+              height={900}
+              loading="lazy"
+              className="h-full w-full object-cover"
+            />
+          </figure>
+          <figure className="overflow-hidden sm:col-span-5 sm:mt-14">
+            <img
+              src={galleryGroup}
+              alt="A group session training together outdoors at FitLink"
+              width={1200}
+              height={900}
+              loading="lazy"
+              className="h-full w-full object-cover"
+            />
+          </figure>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* --------------- Why us: light grey band, narrow measure --------------- */
+function WhyUs() {
+  const items = [
+    {
+      title: "Trainers who stay with you",
+      body: "Members consistently point to how helpful and approachable the coaching is — form corrected, questions answered, nobody left guessing.",
+    },
+    {
+      title: "Workouts that demand something",
+      body: "Routines here are built to challenge you and move you past the limit you set for yourself when you walked in.",
+    },
+    {
+      title: "Open-air atmosphere",
+      body: "Training outdoors keeps the space bright and welcoming, whether it's your first week or your fifth year.",
+    },
+  ];
+
+  return (
+    <section className="bg-surface py-24 text-surface-foreground sm:py-32">
+      <div className="mx-auto max-w-[92rem] px-6">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <p className="section-label">Why FitLink</p>
+            <h2 className="mt-5 text-[clamp(2rem,5vw,3.75rem)]">
+              The reason people
+              <br />
+              keep coming back
+            </h2>
+          </div>
+          <div className="lg:col-span-7 lg:col-start-6">
+            <div className="divide-y divide-surface-border border-y border-surface-border">
+              {items.map(({ title, body }) => (
+                <div key={title} className="py-8">
+                  <h3 className="text-2xl">{title}</h3>
+                  <p className="mt-3 max-w-2xl leading-relaxed text-surface-muted">{body}</p>
                 </div>
               ))}
             </div>
           </div>
-        </section>
+        </div>
+      </div>
+    </section>
+  );
+}
 
-        {/* Gallery */}
-        <section className="border-t border-border py-24">
-          <div className="mx-auto max-w-6xl px-6">
-            <div className="rule-ember max-w-2xl">
-              <h2 className="text-[clamp(2rem,5vw,3.5rem)]">Inside FitLink</h2>
-              <p className="mt-5 text-lg text-muted-foreground">
-                The floor, the coaching and the open-air space where the work gets done.
-              </p>
-            </div>
-            <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {gallery.map(({ src, alt }) => (
-                <figure key={alt} className="overflow-hidden border border-border bg-card">
-                  <img
-                    src={src}
-                    alt={alt}
-                    width={1200}
-                    height={900}
-                    loading="lazy"
-                    className="h-auto w-full"
-                  />
-                </figure>
-              ))}
-            </div>
+/* -------------------- Visit: dark, three offset cards -------------------- */
+function Visit() {
+  return (
+    <section id="visit" className="scroll-mt-8 bg-background py-24 sm:py-32">
+      <div className="mx-auto max-w-[92rem] px-6">
+        <div className="max-w-xl">
+          <p className="section-label">Plan Your Visit</p>
+          <h2 className="mt-5 text-[clamp(2rem,5vw,3.75rem)]">Walk in when you're ready</h2>
+        </div>
+        <div className="mt-14 grid gap-6 md:grid-cols-3">
+          <div className="border-l-2 border-primary bg-card p-8 md:mt-10">
+            <Clock className="h-8 w-8 text-primary" strokeWidth={1.5} />
+            <h3 className="mt-5 text-xl">Hours</h3>
+            <p className="mt-2 text-muted-foreground">Open daily · Closes 9 pm</p>
           </div>
-        </section>
-
-        {/* Why train with us */}
-        <section className="border-t border-border bg-card/40 py-24">
-          <div className="mx-auto max-w-6xl px-6">
-            <div className="rule-ember max-w-2xl">
-              <h2 className="text-[clamp(2rem,5vw,3.5rem)]">Why train with us</h2>
-            </div>
-            <div className="mt-14 grid gap-10 md:grid-cols-3">
-              <div className="border-l-2 border-primary pl-6">
-                <h3 className="text-2xl">Trainers who stay with you</h3>
-                <p className="mt-3 leading-relaxed text-muted-foreground">
-                  Members consistently point to how helpful and approachable the coaching is — form
-                  corrected, questions answered, nobody left guessing.
-                </p>
-              </div>
-              <div className="border-l-2 border-primary pl-6">
-                <h3 className="text-2xl">Workouts that demand something</h3>
-                <p className="mt-3 leading-relaxed text-muted-foreground">
-                  Routines here are built to challenge you and move you past the limit you set for
-                  yourself when you walked in.
-                </p>
-              </div>
-              <div className="border-l-2 border-primary pl-6">
-                <h3 className="text-2xl">Open-air atmosphere</h3>
-                <p className="mt-3 leading-relaxed text-muted-foreground">
-                  Training outdoors keeps the space bright and welcoming, whether it's your first
-                  week or your fifth year.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Visitor info */}
-        <section id="visit" className="border-t border-border py-24 scroll-mt-8">
-          <div className="mx-auto max-w-6xl px-6">
-            <div className="rule-ember max-w-2xl">
-              <h2 className="text-[clamp(2rem,5vw,3.5rem)]">Plan your visit</h2>
-              <p className="mt-5 text-lg text-muted-foreground">
-                Walk in, look around, and start when you're ready.
-              </p>
-            </div>
-            <div className="mt-14 grid gap-px overflow-hidden border border-border bg-border md:grid-cols-3">
-              <div className="bg-background p-8">
-                <Clock className="h-8 w-8 text-primary" strokeWidth={1.5} />
-                <h3 className="mt-5 text-xl">Hours</h3>
-                <p className="mt-2 text-muted-foreground">Open daily · Closes 9 pm</p>
-              </div>
-              <div className="bg-background p-8">
-                <MapPin className="h-8 w-8 text-primary" strokeWidth={1.5} />
-                <h3 className="mt-5 text-xl">Location</h3>
-                <p className="mt-2 text-muted-foreground">
-                  2MJ2+J26, Broadway
-                  <br />
-                  Ndola, Zambia
-                </p>
-              </div>
-              <div className="bg-background p-8">
-                <Phone className="h-8 w-8 text-primary" strokeWidth={1.5} />
-                <h3 className="mt-5 text-xl">Phone</h3>
-                <a
-                  href="tel:+260977825601"
-                  className="mt-2 inline-block text-muted-foreground transition-colors hover:text-primary"
-                >
-                  097 7825601
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      {/* Footer */}
-      <footer className="border-t border-border bg-card">
-        <div className="mx-auto grid max-w-6xl gap-12 px-6 py-16 md:grid-cols-3">
-          <div>
-            <p className="font-[family-name:var(--font-display)] text-2xl uppercase">
-              The FitLink
-            </p>
-            <p className="mt-3 max-w-xs text-sm text-muted-foreground">
-              Health &amp; Fitness Centre — coaching, strength and conditioning in Ndola.
+          <div className="border-l-2 border-primary bg-card p-8">
+            <MapPin className="h-8 w-8 text-primary" strokeWidth={1.5} />
+            <h3 className="mt-5 text-xl">Location</h3>
+            <p className="mt-2 text-muted-foreground">
+              2MJ2+J26, Broadway
+              <br />
+              Ndola, Zambia
             </p>
           </div>
-          <div>
-            <h2 className="text-sm tracking-[0.2em] text-muted-foreground">Contact</h2>
-            <address className="mt-4 space-y-2 text-sm not-italic text-foreground">
-              <p>2MJ2+J26, Broadway, Ndola, Zambia</p>
-              <p>
-                <a href="tel:+260977825601" className="transition-colors hover:text-primary">
-                  097 7825601
-                </a>
-              </p>
-              <p className="text-muted-foreground">Open daily · Closes 9 pm</p>
-            </address>
+          <div className="border-l-2 border-primary bg-card p-8 md:mt-10">
+            <Phone className="h-8 w-8 text-primary" strokeWidth={1.5} />
+            <h3 className="mt-5 text-xl">Phone</h3>
+            <a
+              href="tel:+260977825601"
+              className="mt-2 inline-block text-muted-foreground transition-colors hover:text-primary"
+            >
+              097 7825601
+            </a>
           </div>
-          <div>
-            <h2 className="text-sm tracking-[0.2em] text-muted-foreground">Follow</h2>
-            <div className="mt-4 flex gap-3">
-              <a
-                href="#"
-                aria-label="FitLink on Facebook"
-                className="border border-border p-3 transition-colors hover:border-primary hover:text-primary"
-              >
-                <Facebook className="h-5 w-5" strokeWidth={1.5} />
-              </a>
-              <a
-                href="#"
-                aria-label="FitLink on Instagram"
-                className="border border-border p-3 transition-colors hover:border-primary hover:text-primary"
-              >
-                <Instagram className="h-5 w-5" strokeWidth={1.5} />
-              </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- Contact: split, form sends via WhatsApp ---------------- */
+function Contact() {
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [message, setMessage] = useState("");
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const text = `Hi FitLink,%0A%0AName: ${name}%0APhone: ${phone}%0A%0A${message}`;
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank", "noopener");
+  };
+
+  const field =
+    "w-full border border-border bg-background px-4 py-3 text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary";
+
+  return (
+    <section id="contact" className="scroll-mt-8 border-t border-border bg-card py-24 sm:py-32">
+      <div className="mx-auto grid max-w-[92rem] gap-14 px-6 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <p className="section-label">Get In Touch</p>
+          <h2 className="mt-5 text-[clamp(2rem,5vw,3.75rem)]">
+            Ready when
+            <br />
+            you are
+          </h2>
+          <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
+            Send us a message and we'll come back to you with everything you need to know — rates,
+            class times and how to get started.
+          </p>
+          <a
+            href={`https://wa.me/${WHATSAPP_NUMBER}`}
+            target="_blank"
+            rel="noreferrer"
+            className="btn-red mt-8 inline-flex items-center gap-3 px-8 py-4 text-base"
+          >
+            <MessageCircle className="h-5 w-5" strokeWidth={2} />
+            Chat On WhatsApp
+          </a>
+        </div>
+
+        <form onSubmit={handleSubmit} className="space-y-4 lg:col-span-6 lg:col-start-7">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label htmlFor="name" className="mb-2 block text-sm text-muted-foreground">
+                Name
+              </label>
+              <input
+                id="name"
+                required
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Your name"
+                className={field}
+              />
+            </div>
+            <div>
+              <label htmlFor="phone" className="mb-2 block text-sm text-muted-foreground">
+                Phone
+              </label>
+              <input
+                id="phone"
+                required
+                type="tel"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                placeholder="097 000 0000"
+                className={field}
+              />
             </div>
           </div>
+          <div>
+            <label htmlFor="message" className="mb-2 block text-sm text-muted-foreground">
+              Message
+            </label>
+            <textarea
+              id="message"
+              required
+              rows={6}
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              placeholder="What would you like to know?"
+              className={field}
+            />
+          </div>
+          <button type="submit" className="btn-red w-full px-8 py-4 text-base sm:w-auto">
+            Send Message
+          </button>
+        </form>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="border-t border-border bg-background">
+      <div className="mx-auto grid max-w-[92rem] gap-12 px-6 py-16 md:grid-cols-12">
+        <div className="md:col-span-5">
+          <p className="font-[family-name:var(--font-display)] text-3xl uppercase">
+            The Fit<span className="text-red">Link</span>
+          </p>
+          <p className="mt-3 max-w-xs text-sm text-muted-foreground">
+            Health &amp; Fitness Centre — strength, classes and coaching in Ndola.
+          </p>
         </div>
-        <div className="border-t border-border px-6 py-6 text-center text-xs text-muted-foreground">
-          © {new Date().getFullYear()} The FitLink Health &amp; Fitness Centre. All rights reserved.
+        <div className="md:col-span-4">
+          <h2 className="text-sm tracking-[0.2em] text-muted-foreground">Contact</h2>
+          <address className="mt-4 space-y-2 text-sm not-italic text-foreground">
+            <p>2MJ2+J26, Broadway, Ndola, Zambia</p>
+            <p>
+              <a href="tel:+260977825601" className="transition-colors hover:text-primary">
+                097 7825601
+              </a>
+            </p>
+            <p>
+              <a
+                href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 transition-colors hover:text-primary"
+              >
+                <MessageCircle className="h-4 w-4" strokeWidth={1.75} />
+                WhatsApp us
+              </a>
+            </p>
+            <p className="text-muted-foreground">Open daily · Closes 9 pm</p>
+          </address>
         </div>
-      </footer>
-    </div>
+        <div className="md:col-span-3">
+          <h2 className="text-sm tracking-[0.2em] text-muted-foreground">Follow</h2>
+          <div className="mt-4 flex gap-3">
+            <a
+              href="#"
+              aria-label="FitLink on Facebook"
+              className="border border-border p-3 transition-colors hover:border-primary hover:text-primary"
+            >
+              <Facebook className="h-5 w-5" strokeWidth={1.5} />
+            </a>
+            <a
+              href="#"
+              aria-label="FitLink on Instagram"
+              className="border border-border p-3 transition-colors hover:border-primary hover:text-primary"
+            >
+              <Instagram className="h-5 w-5" strokeWidth={1.5} />
+            </a>
+          </div>
+        </div>
+      </div>
+      <div className="border-t border-border px-6 py-6 text-center text-xs text-muted-foreground">
+        © {new Date().getFullYear()} The FitLink Health &amp; Fitness Centre. All rights reserved.
+      </div>
+    </footer>
   );
 }
