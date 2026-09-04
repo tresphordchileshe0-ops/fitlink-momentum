@@ -11,7 +11,10 @@ import {
   Instagram,
   Facebook,
   ArrowRight,
+  ChevronLeft,
+  ChevronRight,
   MessageCircle,
+
 } from "lucide-react";
 
 import heroImage from "@/assets/hero-training.jpg";
