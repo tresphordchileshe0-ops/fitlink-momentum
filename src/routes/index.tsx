@@ -11,7 +11,10 @@ import {
   Instagram,
   Facebook,
   ArrowRight,
+  ChevronLeft,
+  ChevronRight,
   MessageCircle,
+
 } from "lucide-react";
 
 import heroImage from "@/assets/hero-training.jpg";
@@ -33,11 +36,62 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "The FitLink Health & Fitness Centre" },
+      { property: "og:locale", content: "en_ZM" },
+      { property: "og:url", content: "/" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESCRIPTION },
+    ],
+    links: [{ rel: "canonical", href: "/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "HealthClub",
+          name: "The FitLink Health & Fitness Centre",
+          description: DESCRIPTION,
+          url: "/",
+          telephone: "+260977825601",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "2MJ2+J26, Broadway",
+            addressLocality: "Ndola",
+            addressCountry: "ZM",
+          },
+          openingHoursSpecification: [
+            {
+              "@type": "OpeningHoursSpecification",
+              dayOfWeek: [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+                "Saturday",
+                "Sunday",
+              ],
+              closes: "21:00",
+            },
+          ],
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: "3.9",
+            reviewCount: "25",
+            bestRating: "5",
+          },
+          makesOffer: programs.map((p) => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: p.title, description: p.body },
+          })),
+        }),
+      },
     ],
   }),
   component: Index,
 });
+
 
 const programs = [
   {
@@ -67,6 +121,8 @@ function Index() {
         <Programs />
         <Gallery />
         <WhyUs />
+        <Testimonials />
+
         <Visit />
         <Contact />
       </main>
@@ -156,7 +212,7 @@ function About() {
 
         {/* rating block, offset right, overlapping into next section */}
         <div className="relative mt-16 grid gap-8 lg:mt-24 lg:grid-cols-12 lg:items-end">
-          <figure className="overflow-hidden lg:col-span-7 lg:-mb-32 lg:translate-y-16">
+          <figure className="overflow-hidden rounded-[1.5rem] lg:col-span-7 lg:-mb-32 lg:translate-y-16">
             <img
               src={galleryTrainer}
               alt="A FitLink trainer coaching a member through a kettlebell squat"
@@ -239,7 +295,7 @@ function Gallery() {
           <h2 className="mt-5 text-[clamp(2rem,5vw,3.75rem)]">The floor, the work</h2>
         </div>
         <div className="mt-12 grid gap-4 sm:grid-cols-12">
-          <figure className="overflow-hidden sm:col-span-7">
+          <figure className="overflow-hidden rounded-[1.5rem] sm:col-span-7">
             <img
               src={galleryWeights}
               alt="Weights and benches under the open-air training canopy at FitLink"
@@ -249,7 +305,8 @@ function Gallery() {
               className="h-full w-full object-cover"
             />
           </figure>
-          <figure className="overflow-hidden sm:col-span-5 sm:mt-14">
+          <figure className="overflow-hidden rounded-[1.5rem] sm:col-span-5 sm:mt-14">
+
             <img
               src={galleryGroup}
               alt="A group session training together outdoors at FitLink"
@@ -309,6 +366,114 @@ function WhyUs() {
     </section>
   );
 }
+
+/* ------------------ Testimonials: manual carousel ------------------ */
+const testimonials = [
+  {
+    quote:
+      "The trainers actually watch how you move. My squat changed in two weeks because someone kept correcting it.",
+    name: "Member",
+    detail: "Strength training",
+  },
+  {
+    quote:
+      "Classes are hard in the best way. There's a pace to keep up with and the room pushes you to hold it.",
+    name: "Member",
+    detail: "Group fitness",
+  },
+  {
+    quote:
+      "Training in the open air makes a difference. It never feels cramped, even when the floor is busy.",
+    name: "Member",
+    detail: "Open-air floor",
+  },
+  {
+    quote:
+      "My personal trainer adjusts the plan as I get stronger, so nothing ever feels like it's standing still.",
+    name: "Member",
+    detail: "Personal training",
+  },
+];
+
+function Testimonials() {
+  const [index, setIndex] = useState(0);
+  const count = testimonials.length;
+  const go = (dir: number) => setIndex((i) => (i + dir + count) % count);
+
+  return (
+    <section
+      id="testimonials"
+      aria-label="Member testimonials"
+      className="scroll-mt-8 border-t border-border bg-background py-24 sm:py-32"
+    >
+      <div className="mx-auto max-w-[92rem] px-6">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-6">
+            <p className="section-label">Member Voices</p>
+            <h2 className="mt-5 text-[clamp(2rem,5vw,3.75rem)]">What the floor says</h2>
+          </div>
+          <div className="flex gap-3 lg:col-span-4 lg:col-start-9 lg:justify-end">
+            <button
+              type="button"
+              onClick={() => go(-1)}
+              aria-label="Previous testimonial"
+              className="rounded-full border border-border p-3 transition-colors hover:border-primary hover:text-primary"
+            >
+              <ChevronLeft className="h-5 w-5" strokeWidth={1.75} />
+            </button>
+            <button
+              type="button"
+              onClick={() => go(1)}
+              aria-label="Next testimonial"
+              className="rounded-full border border-border p-3 transition-colors hover:border-primary hover:text-primary"
+            >
+              <ChevronRight className="h-5 w-5" strokeWidth={1.75} />
+            </button>
+          </div>
+        </div>
+
+        <div className="mt-12 overflow-hidden rounded-[1.5rem] border border-border bg-card">
+          <div
+            className="flex transition-transform duration-500 ease-out"
+            style={{ transform: `translateX(-${index * 100}%)` }}
+          >
+            {testimonials.map((t) => (
+              <blockquote key={t.quote} className="w-full shrink-0 p-10 sm:p-16">
+                <div className="flex items-center gap-1 text-primary" aria-hidden="true">
+                  {[0, 1, 2, 3].map((i) => (
+                    <Star key={i} className="h-5 w-5 fill-current" strokeWidth={1.5} />
+                  ))}
+                  <Star className="h-5 w-5" strokeWidth={1.5} />
+                </div>
+                <p className="mt-8 max-w-3xl text-[clamp(1.25rem,2.6vw,2rem)] leading-snug">
+                  “{t.quote}”
+                </p>
+                <footer className="mt-8 text-sm uppercase tracking-[0.2em] text-muted-foreground">
+                  {t.name} · {t.detail}
+                </footer>
+              </blockquote>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-6 flex gap-2">
+          {testimonials.map((t, i) => (
+            <button
+              key={t.quote}
+              type="button"
+              onClick={() => setIndex(i)}
+              aria-label={`Go to testimonial ${i + 1}`}
+              aria-current={i === index}
+              className={`h-1.5 w-10 transition-colors ${i === index ? "bg-primary" : "bg-border"}`}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+
 
 /* -------------------- Visit: dark, three offset cards -------------------- */
 function Visit() {
