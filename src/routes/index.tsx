@@ -121,6 +121,8 @@ function Index() {
         <Programs />
         <Gallery />
         <WhyUs />
+        <Testimonials />
+
         <Visit />
         <Contact />
       </main>
