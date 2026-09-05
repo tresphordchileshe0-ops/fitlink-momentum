@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 
 import heroImage from "@/assets/hero-training.jpg";
+import fitlinkLogo from "@/assets/fitlink-logo.png";
 import galleryWeights from "@/assets/gallery-weights.jpg";
 import galleryTrainer from "@/assets/gallery-trainer.jpg";
 import galleryGroup from "@/assets/gallery-group.jpg";
@@ -173,7 +174,13 @@ function Hero() {
         aria-label="The FitLink Health & Fitness Centre — home"
         className="absolute right-6 top-6 z-10 sm:right-10 sm:top-8"
       >
-        <Logo className="text-2xl sm:text-3xl" />
+        <img
+          src={fitlinkLogo}
+          alt="The FitLink logo — THE FIT LINK flanked by two athlete silhouettes"
+          width={1536}
+          height={512}
+          className="h-12 w-auto sm:h-16"
+        />
       </a>
       <img
         src={heroImage}
