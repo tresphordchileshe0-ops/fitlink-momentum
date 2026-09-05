@@ -140,7 +140,7 @@ function FloatingWhatsApp() {
       className="btn-red fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 rounded-full px-5 py-4 text-sm sm:bottom-8 sm:right-8"
       aria-label="Chat with FitLink on WhatsApp"
     >
-      <MessageCircle className="h-5 w-5 shrink-0" strokeWidth={2} />
+      <WhatsAppIcon className="h-5 w-5 shrink-0" />
       <span className="hidden sm:inline">WhatsApp Us</span>
     </a>
   );
@@ -239,14 +239,14 @@ function About() {
 
         {/* rating block, offset right, overlapping into next section */}
         <div className="relative mt-16 grid gap-8 lg:mt-24 lg:grid-cols-12 lg:items-end">
-          <figure className="overflow-hidden rounded-[1.5rem] lg:col-span-7 lg:-mb-32 lg:translate-y-16">
+          <figure className="img-reveal group overflow-hidden rounded-[1.5rem] lg:col-span-7 lg:-mb-32 lg:translate-y-16">
             <img
               src={galleryTrainer}
               alt="A FitLink trainer coaching a member through a kettlebell squat"
               width={1200}
               height={900}
               loading="lazy"
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             />
           </figure>
           <div className="bg-background p-10 text-foreground lg:col-span-4 lg:col-start-9">
