@@ -13,8 +13,6 @@ import {
   ArrowRight,
   ChevronLeft,
   ChevronRight,
-  MessageCircle,
-
 } from "lucide-react";
 
 import heroImage from "@/assets/hero-training.jpg";
@@ -322,17 +320,17 @@ function Gallery() {
           <h2 className="mt-5 text-[clamp(2rem,5vw,3.75rem)]">The floor, the work</h2>
         </div>
         <div className="mt-12 grid gap-4 sm:grid-cols-12">
-          <figure className="overflow-hidden rounded-[1.5rem] sm:col-span-7">
+          <figure className="img-reveal group overflow-hidden rounded-[1.5rem] sm:col-span-7">
             <img
               src={galleryWeights}
               alt="Weights and benches under the open-air training canopy at FitLink"
               width={1200}
               height={900}
               loading="lazy"
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             />
           </figure>
-          <figure className="overflow-hidden rounded-[1.5rem] sm:col-span-5 sm:mt-14">
+          <figure className="img-reveal group overflow-hidden rounded-[1.5rem] sm:col-span-5 sm:mt-14">
 
             <img
               src={galleryGroup}
@@ -340,7 +338,7 @@ function Gallery() {
               width={1200}
               height={900}
               loading="lazy"
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             />
           </figure>
         </div>
