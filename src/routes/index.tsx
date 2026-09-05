@@ -575,7 +575,7 @@ function Contact() {
             rel="noreferrer"
             className="btn-red mt-8 inline-flex items-center gap-3 px-8 py-4 text-base"
           >
-            <MessageCircle className="h-5 w-5" strokeWidth={2} />
+            <WhatsAppIcon className="h-5 w-5" />
             Chat On WhatsApp
           </a>
         </div>
@@ -639,7 +639,7 @@ function Footer() {
       <div className="mx-auto grid max-w-[92rem] gap-12 px-6 py-16 md:grid-cols-12">
         <div className="md:col-span-5">
           <p className="font-[family-name:var(--font-display)] text-3xl uppercase">
-            The Fit<span className="text-red">Link</span>
+            The <Logo />
           </p>
           <p className="mt-3 max-w-xs text-sm text-muted-foreground">
             Health &amp; Fitness Centre — strength, classes and coaching in Ndola.
@@ -661,7 +661,7 @@ function Footer() {
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 transition-colors hover:text-primary"
               >
-                <MessageCircle className="h-4 w-4" strokeWidth={1.75} />
+                <WhatsAppIcon className="h-4 w-4" />
                 WhatsApp us
               </a>
             </p>

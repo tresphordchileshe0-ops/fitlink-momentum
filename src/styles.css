@@ -187,3 +187,29 @@
 }
 
 
+
+@utility img-reveal {
+  animation: img-reveal-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: box-shadow 0.5s ease;
+
+  &:hover {
+    box-shadow: var(--shadow-red);
+  }
+}
+
+@keyframes img-reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .img-reveal {
+    animation: none;
+  }
+}
